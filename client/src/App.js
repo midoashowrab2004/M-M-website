@@ -1,8 +1,9 @@
 import React from 'react';
 import { Switch, Route, Redirect } from 'react-router-dom';
 import { connect } from 'react-redux';
+import ChatBotComponent from './components/chatbot/chatbot.component';
 import { createStructuredSelector } from 'reselect';
-
+import ContactPage from './pages/contact/contact.component';
 import './App.css';
 
 import HomePage from './pages/homepage/homepage.component';
@@ -47,9 +48,13 @@ class App extends React.Component {
     return (
       <div>
         <Header />
+
+	<ChatBotComponent />
+
         <Switch>
           <Route exact path='/' component={HomePage} />
           <Route path='/shop' component={ShopPage} />
+          <Route path='/contact' component={ContactPage} />
           <Route exact path='/checkout' component={CheckoutPage} />
           <Route
             exact
